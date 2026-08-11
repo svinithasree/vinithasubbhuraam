@@ -54,6 +54,16 @@
 
   h1,h2,h3{font-family:'Newsreader', serif; font-weight:500; margin:0;}
 
+  .section-title{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:clamp(30px, 3.8vw, 42px);
+    color:var(--navy);
+    line-height:1.2;
+    margin:8px 0 28px;
+  }
+  .founder-band .section-title{color:#fff;}
+
   /* ---------- Masthead ---------- */
   header.masthead{
     padding:22px 0 0;
@@ -96,31 +106,29 @@
 
   section{padding:64px 0;}
 
-  /* ---------- Hero band ---------- */
+  /* ---------- Hero statement band ---------- */
   .hero-band{
     background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
     color:#fff;
-    padding:8px 0 0;
+    padding:64px 0;
   }
-  .hero{
-    display:grid; grid-template-columns:270px 1fr; gap:52px; align-items:center;
-    padding:56px 0;
+  .hero-band .wrap{max-width:900px;}
+  .hero-band h2.lede{
+    font-size:clamp(30px, 4vw, 44px); font-weight:600; line-height:1.3; color:#fff;
+  }
+
+  /* ---------- About (image + bio) ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:start;
   }
   .portrait-frame{
     border:3px solid var(--teal);
     padding:0; overflow:hidden; border-radius:6px;
   }
   .portrait-frame img{ width:100%; height:auto; }
-  .hero-body .eyebrow{color:var(--teal);}
-  .hero-body .eyebrow::after{background:rgba(255,255,255,0.15);}
-  .hero-body h2.lede{
-    font-size:clamp(28px, 3.6vw, 40px); font-weight:600; line-height:1.25; color:#fff;
-    margin-bottom:10px;
-  }
-  .hero-body .sub{
-    font-family:'IBM Plex Mono', monospace; font-size:13px; color:#9FB3CC;
-    letter-spacing:0.02em;
-  }
+  .about-body p{color:var(--ink-soft); margin:0 0 14px; max-width:70ch;}
+  .about-body a{color:var(--teal-deep); text-decoration:underline; text-decoration-color:var(--rule);}
+  .about-body a:hover{text-decoration-color:var(--teal-deep);}
 
   /* ---------- Stat band ---------- */
   .stats{
@@ -147,14 +155,9 @@
     color:var(--muted); text-transform:uppercase; line-height:1.4;
   }
 
-  /* ---------- About ---------- */
-  .about-body p{color:var(--ink-soft); margin:0 0 14px; max-width:70ch;}
-  .about-body a{color:var(--teal-deep); text-decoration:underline; text-decoration-color:var(--rule);}
-  .about-body a:hover{text-decoration-color:var(--teal-deep);}
-
   /* ---------- Innovations ---------- */
   .innov-grid{
-    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; margin-top:28px;
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;
   }
   .innov-card{
     background:var(--panel); border:1px solid var(--rule); border-top:4px solid var(--teal);
@@ -170,7 +173,7 @@
   }
 
   /* ---------- Publications ---------- */
-  .pub-list{margin-top:28px;}
+  .pub-list{}
   .pub{
     display:grid; grid-template-columns:56px 1fr; gap:20px;
     padding:26px 0; border-bottom:1px solid var(--rule);
@@ -191,12 +194,12 @@
   .pub-all a{color:var(--sky); text-decoration:underline;}
 
   /* ---------- Books ---------- */
-  .books-intro{color:var(--ink-soft); max-width:78ch; margin:22px 0 32px; font-size:15.5px;}
+  .books-intro{color:var(--ink-soft); width:100%; margin:0 0 32px; font-size:15.5px;}
   .shelf{
-    display:flex; gap:44px; align-items:flex-end; padding-bottom:16px;
+    display:flex; gap:44px; align-items:flex-end; justify-content:center; padding-bottom:16px;
     border-bottom:3px solid var(--navy); flex-wrap:wrap;
   }
-  .book{width:160px; text-align:center; text-decoration:none; color:inherit;}
+  .book{width:200px; text-align:center; text-decoration:none; color:inherit;}
   .book img{
     width:100%; box-shadow:-6px 8px 0 var(--rule), 0 10px 24px rgba(14,35,64,0.18);
     transition:transform .3s ease; border-radius:2px;
@@ -206,33 +209,39 @@
   .book:hover img{transform:translateY(-6px) rotate(0deg);}
   .book .cap{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--teal-deep); margin-top:14px; text-transform:uppercase; letter-spacing:0.04em;}
 
-  /* ---------- Ventures ---------- */
-  .ventures{margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-  .venture{
-    background:var(--panel); border:1px solid var(--rule); border-radius:6px;
-    padding:28px 28px 24px; text-decoration:none; color:inherit; display:block;
+  /* ---------- Founder band ---------- */
+  .founder-band{
+    background:var(--navy-deep);
+    padding:64px 0;
+  }
+  .founder-band .eyebrow{color:#6FD1CC;}
+  .founder-band .eyebrow::after{background:#243450;}
+  .ventures{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .founder-band .venture{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:6px;
+    padding:28px 28px 24px; text-decoration:none; color:#fff; display:block;
     transition:box-shadow .2s ease, transform .2s ease;
   }
-  .venture:hover{box-shadow:0 10px 24px rgba(14,35,64,0.1); transform:translateY(-2px);}
-  .venture h3{font-size:22px; margin-bottom:10px; color:var(--navy);}
-  .venture p{color:var(--ink-soft); font-size:15px; margin:0 0 14px;}
-  .venture .tag{
+  .founder-band .venture:hover{box-shadow:0 10px 24px rgba(0,0,0,0.25); transform:translateY(-2px); background:rgba(255,255,255,0.08);}
+  .founder-band .venture h3{font-size:22px; margin-bottom:10px; color:#fff;}
+  .founder-band .venture p{color:#B9C3D6; font-size:15px; margin:0 0 14px;}
+  .founder-band .venture .tag{
     font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
     letter-spacing:0.06em; color:var(--coral); margin-bottom:10px; display:block;
   }
-  .venture .go{
+  .founder-band .venture .go{
     font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
-    letter-spacing:0.05em; color:var(--teal-deep);
+    letter-spacing:0.05em; color:var(--teal);
   }
-  .courses{list-style:none; margin:14px 0 0; padding:0;}
-  .courses li{padding:8px 0; border-top:1px solid var(--rule); display:flex; justify-content:space-between; font-size:14.5px;}
-  .courses a{text-decoration:none; color:var(--ink);}
-  .courses a:hover{color:var(--teal-deep);}
-  .courses span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);}
+  .founder-band .courses{list-style:none; margin:14px 0 0; padding:0;}
+  .founder-band .courses li{padding:8px 0; border-top:1px solid rgba(255,255,255,0.12); display:flex; justify-content:space-between; font-size:14.5px;}
+  .founder-band .courses a{text-decoration:none; color:#fff;}
+  .founder-band .courses a:hover{color:var(--teal);}
+  .founder-band .courses span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8291A8;}
 
   /* ---------- Speaking ---------- */
   .speaking-topics{
-    display:flex; gap:10px; margin:18px 0 28px; flex-wrap:wrap;
+    display:flex; gap:10px; margin:0 0 28px; flex-wrap:wrap;
   }
   .video-frame{
     position:relative; width:100%; padding-top:56.25%;
@@ -244,7 +253,7 @@
   }
 
   /* ---------- Footer / Correspondence ---------- */
-  footer{background:var(--navy-deep); color:#fff; padding:56px 0 28px; margin-top:20px;}
+  footer{background:var(--navy-deep); color:#fff; padding:56px 0 28px; margin-top:0;}
   footer .eyebrow{color:#6FD1CC;}
   footer .eyebrow::after{background:#243450;}
   footer h2{
@@ -267,7 +276,7 @@
   }
 
   @media (max-width:820px){
-    .hero{grid-template-columns:1fr; gap:28px; text-align:left;}
+    .about-grid{grid-template-columns:1fr; gap:28px;}
     .portrait-frame{max-width:220px;}
     .stats-grid{grid-template-columns:repeat(2, 1fr);}
     .stat{border-bottom:1px solid var(--rule);}
@@ -296,24 +305,15 @@
     <a href="#innovations">Innovations</a>
     <a href="#research">Research</a>
     <a href="#books">Books</a>
-    <a href="#ventures">Founder Of</a>
+    <a href="#ventures">Founder</a>
     <a href="#speaking">Speaking</a>
     <a href="#contact">Correspondence</a>
   </nav>
 </header>
 
-<div class="hero-band">
-  <div class="wrap hero reveal" id="about">
-    <div>
-      <div class="portrait-frame">
-        <img src="images/portrait.jpg" alt="Portrait of Dr. Vinithasree Subbhuraam">
-      </div>
-    </div>
-    <div class="hero-body">
-      <span class="eyebrow">About</span>
-      <h2 class="lede">Building what's next in healthcare, at the intersection of AI and human impact.</h2>
-      <div class="sub">20+ years · AI/ML · Digital Health · EdTech</div>
-    </div>
+<div class="hero-band reveal">
+  <div class="wrap">
+    <h2 class="lede">Building what's next in healthcare and education, at the intersection of AI and human impact.</h2>
   </div>
 </div>
 
@@ -329,15 +329,22 @@
 
 <main class="wrap">
 
-  <section class="about-body reveal">
-    <p>Dr. Vinithasree Subbhuraam is a visionary leader in AI and digital transformation, with over 20 years of experience delivering high-impact AI/ML solutions and driving measurable business growth across various technology sectors. She is adept at leading go-to-market strategies, forging strategic partnerships with Fortune 500 companies and innovation hubs.</p>
-    <p>She is currently the Founder of AI First Innovations, a consultancy firm specializing in translating complex real-world challenges into innovative, revenue-generating solutions leveraging emerging technologies, including Generative and Agentic AI, to solve pressing business problems.</p>
-    <p>She is also the Founder of <a href="https://impactlabsacademy.com/" target="_blank" rel="noopener">IMPACT Labs Academy</a>, an EdTech venture that empowers the next generation with AI skills, critical thinking &amp; innovation skills, as well as a sense of purpose, through a learner-centered model customized for the age of AI.</p>
-    <p>She has a strong academic and research presence and has published over 100 peer-reviewed journal articles and two books on disruptive solutions for highly complex problems and the next big ideas directly impacting global healthcare. She is also the co-Editor-in-Chief for a leading Q1 journal in computer science – <a href="https://www.sciencedirect.com/journal/computer-methods-and-programs-in-biomedicine" target="_blank" rel="noopener">Computer Methods and Programs in Biomedicine</a>. She has been consistently listed among the top computer science researchers worldwide in the Research.com Global Rankings.</p>
+  <section id="about">
+    <div class="about-grid reveal">
+      <div class="portrait-frame">
+        <img src="images/portrait.jpg" alt="Portrait of Dr. Vinithasree Subbhuraam">
+      </div>
+      <div class="about-body">
+        <p>Dr. Vinithasree Subbhuraam is a visionary leader in AI and digital transformation, with over 20 years of experience delivering high-impact AI/ML solutions and driving measurable business growth across various technology sectors. She is adept at leading go-to-market strategies, forging strategic partnerships with Fortune 500 companies and innovation hubs.</p>
+        <p>She is currently the Founder of AI First Innovations, a consultancy firm specializing in translating complex real-world challenges into innovative, revenue-generating solutions leveraging emerging technologies, including Generative and Agentic AI, to solve pressing business problems.</p>
+        <p>She is also the Founder of <a href="https://impactlabsacademy.com/" target="_blank" rel="noopener">IMPACT Labs Academy</a>, an EdTech venture that empowers the next generation with AI skills, critical thinking &amp; innovation skills, as well as a sense of purpose, through a learner-centered model customized for the age of AI.</p>
+        <p>She has a strong academic and research presence and has published over 100 peer-reviewed journal articles and two books on disruptive solutions for highly complex problems and the next big ideas directly impacting global healthcare. She is also the co-Editor-in-Chief for a leading Q1 journal in computer science – <a href="https://www.sciencedirect.com/journal/computer-methods-and-programs-in-biomedicine" target="_blank" rel="noopener">Computer Methods and Programs in Biomedicine</a>. She has been consistently listed among the top computer science researchers worldwide in the Research.com Global Rankings.</p>
+      </div>
+    </div>
   </section>
 
   <section id="innovations">
-    <span class="eyebrow reveal">Selected Innovations &amp; Contributions</span>
+    <h2 class="section-title reveal">Selected Innovations &amp; Contributions</h2>
     <div class="innov-grid reveal">
       <div class="innov-card">
         <h3>The Cyrcadia Breast Monitor</h3>
@@ -371,7 +378,7 @@
   </section>
 
   <section id="research">
-    <span class="eyebrow reveal">Selected Publications</span>
+    <h2 class="section-title reveal">Selected Publications</h2>
     <div class="pub-list reveal">
       <div class="pub">
         <div class="pub-num">01</div>
@@ -402,7 +409,7 @@
   </section>
 
   <section id="books">
-    <span class="eyebrow reveal">Books</span>
+    <h2 class="section-title reveal">Books</h2>
     <p class="books-intro reveal">Predictive analytics (PA) is a branch of advanced analytics that uses techniques such as statistics, modeling, data mining, and artificial intelligence to analyze past and current real-time data to gain fast and accurate insights into several aspects of healthcare. Several books, publications, and courses online and offline provide comprehensive coverage of the technical implementation side of AI. However, few books present the application-oriented side of using PA and artificial intelligence (AI) in healthcare. The applications of AI in healthcare are evolving at an unprecedented pace, reshaping how we approach disease prevention, diagnosis, treatment, and medical education. Volume 1 of this book introduces PA and AI in layman's terms so that the information is accessible and digestible to providers, patients, and medical students who are now recognizing this paradigm shift in healthcare and becoming active participants. Volume 1 presents applications and case studies in public health surveillance, women's health, telemedicine, and pervasive healthcare. Volume 2 dives deeper into cutting-edge advancements and more real-world applications of AI, including academic entrepreneurship, generative AI in medical education, digital transformation in complementary and alternative medicine, men's health, and precision medicine.</p>
     <div class="shelf reveal">
       <a class="book" href="https://iopscience.iop.org/book/edit/978-0-7503-2312-3" target="_blank" rel="noopener">
@@ -416,8 +423,11 @@
     </div>
   </section>
 
-  <section id="ventures">
-    <span class="eyebrow reveal">Founder Of</span>
+</main>
+
+<div class="founder-band" id="ventures">
+  <div class="wrap">
+    <h2 class="section-title reveal">Founder</h2>
     <div class="ventures reveal">
       <a class="venture" href="https://aifirstinnovations.com/" target="_blank" rel="noopener">
         <span class="tag">Consultancy</span>
@@ -435,10 +445,13 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
+<main class="wrap">
   <section id="speaking">
-    <span class="eyebrow reveal">Invited Keynote Speaker, Panelist, Moderator</span>
+    <h2 class="section-title reveal">Speaking</h2>
+    <div class="eyebrow reveal" style="margin-bottom:20px;">Invited Keynote Speaker, Panelist, Moderator</div>
     <div class="reveal">
       <div class="speaking-topics">
         <span class="chip">Digital Health</span>
@@ -449,7 +462,6 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <footer id="contact">
