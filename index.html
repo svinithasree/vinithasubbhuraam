@@ -239,6 +239,20 @@
   .founder-band .courses a:hover{color:var(--teal);}
   .founder-band .courses span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8291A8;}
 
+  /* ---------- Innovations band (dark) ---------- */
+  .innovations-band{
+    background:var(--navy-deep);
+    padding:64px 0;
+  }
+  .innovations-band .innov-card{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-top:4px solid var(--teal);
+  }
+  .innovations-band .innov-card h3{color:#fff;}
+  .innovations-band .innov-card p{color:#B9C3D6;}
+  .innovations-band .chip{
+    background:rgba(18,165,160,0.15); color:#6FD1CC; border:1px solid rgba(111,209,204,0.3);
+  }
+
   /* ---------- Speaking ---------- */
   .speaking-topics{
     display:flex; gap:10px; margin:0 0 28px; flex-wrap:wrap;
@@ -343,7 +357,10 @@
     </div>
   </section>
 
-  <section id="innovations">
+</main>
+
+<div class="innovations-band" id="innovations">
+  <div class="wrap">
     <h2 class="section-title reveal">Selected Innovations &amp; Contributions</h2>
     <div class="innov-grid reveal">
       <div class="innov-card">
@@ -375,7 +392,10 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</div>
+
+<main class="wrap">
 
   <section id="research">
     <h2 class="section-title reveal">Selected Publications</h2>
@@ -450,7 +470,7 @@
 
 <main class="wrap">
   <section id="speaking">
-    <h2 class="section-title reveal">Speaking</h2>
+    <h2 class="section-title reveal">Selected Speaking Engagements</h2>
     <div class="eyebrow reveal" style="margin-bottom:20px;">Invited Keynote Speaker, Panelist, Moderator</div>
     <div class="reveal">
       <div class="speaking-topics">
