@@ -290,12 +290,18 @@
     font-family:'IBM Plex Mono', monospace; font-size:11px; color:#7C8AA3;
   }
 
+  /* ---------- Perspectives ---------- */
+  .persp{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  .persp .eyebrow{margin-bottom:16px;}
+  .persp .pub{grid-template-columns:44px 1fr;}
+
   @media (max-width:820px){
     .about-grid{grid-template-columns:1fr; gap:28px;}
     .portrait-frame{max-width:220px;}
     .stats-grid{grid-template-columns:repeat(2, 1fr);}
     .stat{border-bottom:1px solid var(--rule);}
     .innov-grid{grid-template-columns:1fr;}
+    .persp{grid-template-columns:1fr; gap:32px;}
     .ventures{grid-template-columns:1fr;}
     .pub{grid-template-columns:36px 1fr;}
   }
@@ -337,12 +343,11 @@
   </div>
   <nav class="mastnav">
     <a href="#about">About</a>
-    <a href="#innovations">Products</a>
+    <a href="#innovations">Product Portfolio</a>
     <a href="#research">Research</a>
     <a href="#books">Books</a>
-    <a href="#invited-articles">Writing</a>
+    <a href="#perspectives">Perspectives</a>
     <a href="#ventures">Founder</a>
-    <a href="#speaking">Speaking</a>
     <a href="#contact">Correspondence</a>
   </nav>
 </header>
@@ -424,15 +429,30 @@
     </div>
   </section>
 
-  <section id="invited-articles">
-    <h2 class="section-title reveal">Invited Articles</h2>
-    <div class="pub-list reveal">
-      <div class="pub">
-        <div class="pub-num">01</div>
-        <div>
-          <h3>Beyond Bias: Leveraging AI to Improve Cardiovascular Outcomes in Women</h3>
-          <p>A compelling case on how AI can dismantle decades of systemic inequality in women's CVD — across awareness, risk prediction, diagnostics, and treatment.</p>
-          <a href="https://mdisrupt.com/beyond-bias-leveraging-ai-to-improve-cardiovascular-outcomes-in-women/" target="_blank" rel="noopener">Read on mDisrupt →</a>
+  <section id="perspectives">
+    <h2 class="section-title reveal">Perspectives</h2>
+    <div class="persp reveal">
+      <div class="persp-col">
+        <div class="eyebrow">Articles</div>
+        <div class="pub-list">
+          <div class="pub">
+            <div class="pub-num">01</div>
+            <div>
+              <h3>Beyond Bias: Leveraging AI to Improve Cardiovascular Outcomes in Women</h3>
+              <p>A compelling case on how AI can dismantle decades of systemic inequality in women's CVD — across awareness, risk prediction, diagnostics, and treatment.</p>
+              <a href="https://mdisrupt.com/beyond-bias-leveraging-ai-to-improve-cardiovascular-outcomes-in-women/" target="_blank" rel="noopener">Read on mDisrupt →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persp-col">
+        <div class="eyebrow">Invited Keynote Speaker, Panelist, Moderator</div>
+        <div class="speaking-topics">
+          <span class="chip">Digital Health</span>
+          <span class="chip">Human + AI</span>
+        </div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Zk5xT2O4TJA" title="Vinithasree Subbhuraam — keynote" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </div>
@@ -465,34 +485,15 @@
         <p>Translates complex real-world challenges into innovative, revenue-generating solutions — leveraging Generative and Agentic AI to solve pressing business problems.</p>
         <span class="go">Visit aifirstinnovations.com →</span>
       </a>
-      <div class="venture">
+      <a class="venture" href="https://impactlabsacademy.com/" target="_blank" rel="noopener">
         <span class="tag">EdTech</span>
-        <h3><a href="https://impactlabsacademy.com/" target="_blank" rel="noopener" style="text-decoration:none;">IMPACT Labs Academy</a></h3>
+        <h3>IMPACT Labs Academy</h3>
         <p>Empowers the next generation with AI skills, critical thinking, and a sense of purpose through a learner-centered model built for the age of AI.</p>
-        <ul class="courses">
-          <li><a href="https://impactlabsacademy.com/innovatex-program/" target="_blank" rel="noopener">InnovateX Program</a> <span>Course</span></li>
-          <li><a href="https://impactlabsacademy.com/scholarx-program/" target="_blank" rel="noopener">ScholarX Program</a> <span>Course</span></li>
-        </ul>
-      </div>
+        <span class="go">Visit impactlabsacademy.com →</span>
+      </a>
     </div>
   </div>
 </div>
-
-<main class="wrap">
-  <section id="speaking">
-    <h2 class="section-title reveal">Selected Speaking Engagements</h2>
-    <div class="eyebrow reveal" style="margin-bottom:20px;">Invited Keynote Speaker, Panelist, Moderator</div>
-    <div class="reveal">
-      <div class="speaking-topics">
-        <span class="chip">Digital Health</span>
-        <span class="chip">Human + AI</span>
-      </div>
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/Zk5xT2O4TJA" title="Vinithasree Subbhuraam — keynote" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
-</main>
 
 <footer id="contact">
   <div class="wrap">
@@ -502,6 +503,7 @@
       <a href="https://www.linkedin.com/in/vinithasree-subbhuraam/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="https://aifirstinnovations.com/" target="_blank" rel="noopener">AI First Innovations ↗</a>
       <a href="https://impactlabsacademy.com/" target="_blank" rel="noopener">IMPACT Labs Academy ↗</a>
+      <a href="https://scholar.google.com/citations?user=YKcX4D0AAAAJ&hl=en" target="_blank" rel="noopener">All publications (Google Scholar) ↗</a>
       <a href="mailto:vinitha.subbhuraam@gmail.com">Email ↗</a>
     </div>
     <div class="colophon">© 2026 Vinithasree Subbhuraam</div>
